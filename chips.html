@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro Crunches | Premium Chips & Plantain</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF9F0D; /* Warm crunchy orange */
+            --primary-hover: #e08700;
+            --secondary: #1e2125; /* Sleek dark background */
+            --accent: #FFD43B; /* Banana yellow */
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header / Navbar --- */
+        header {
+            background-color: var(--secondary);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .contact-top {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .contact-top:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1566478431376-bf87c6f91d87?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            color: var(--text-light);
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: #dddddd;
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        /* --- Buttons --- */
+        .btn-whatsapp {
+            background-color: #25D366; /* WhatsApp Official Green */
+            color: white;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+            background-color: #20ba5a;
+        }
+
+        .btn-order {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            border: 1px solid #eee;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Stock images placeholders that fit perfectly */
+        .img-potato { background-image: url('https://images.unsplash.com/photo-1566478431376-bf87c6f91d87?auto=format&fit=crop&q=80&w=500'); }
+        .img-plantain-sweet { background-image: url('https://images.unsplash.com/photo-1564844534614-879e6f9cdff5?auto=format&fit=crop&q=80&w=500'); }
+        .img-plantain-unripe { background-image: url('https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&q=80&w=500'); }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            header { padding: 20px 5%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">Pedro <span>Crunches</span></div>
+        <a href="tel:08130453945" class="contact-top"><i class="fa-solid fa-phone"></i> 08130453945</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Fresh, Crispy & <span>Delicious</span></h1>
+        <p>Get the ultimate crunch satisfaction with our premium hand-crafted chips and savory plantain crunches.</p>
+        <!-- WhatsApp API Link configured with your phone number and a custom pre-filled message -->
+        <a href="https://wa.me/2348130453945?text=Hello%20Pedro%20Crunches,%20I%20want%20to%20place%20an%20order!" target="_blank" class="btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+        </a>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-subtitle">Freshly fried daily with 100% organic ingredients</p>
+
+        <div class="menu-grid">
+            
+            <!-- Product 1: Potato Chips -->
+            <div class="menu-card">
+                <div class="card-img img-potato">
+                    <span class="badge">Best Seller</span>
+                </div>
+                <div class="card-body">
+                    <h3>Crispy Potato Chips</h3>
+                    <p>Lightly salted, golden potato slices fried to perfection for that ultimate classic satisfying crunch.</p>
+                    <div class="card-footer">
+                        <span class="price">₦1,500</span>
+                        <a href="https://wa.me/2348130453945?text=Hello%20Pedro%20Crunches,%20I%20want%20to%20order%20the%20Crispy%20Potato%20Chips!" target="_blank" class="btn-order">
+                            <i class="fa-brands fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2: Sweet Plantain Chips -->
+            <div class="menu-card">
+                <div class="card-img img-plantain-sweet">
+                    <span class="badge">Customer Favorite</span>
+                </div>
+                <div class="card-body">
+                    <h3>Sweet Plantain Chips</h3>
+                    <p>Made from perfectly ripe plantains. A beautiful blend of natural sweetness and a rigid, savory crunch.</p>
+                    <div class="card-footer">
+                        <span class="price">₦2,000</span>
+                        <a href="https://wa.me/2348130453945?text=Hello%20Pedro%20Crunches,%20I%20want%20to%20order%20the%20Sweet%20Plantain%20Chips!" target="_blank" class="btn-order">
+                            <i class="fa-brands fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3: Spicy Unripe Plantain Chips -->
+            <div class="menu-card">
+                <div class="card-img img-plantain-unripe">
+                    <span class="badge">Spicy Diet Friendly</span>
+                </div>
+                <div class="card-body">
+                    <h3>Unripe Plantain Chips</h3>
+                    <p>Crispy, savory, and low sugar. Infused with a touch of local spices and ginger for an extra kick.</p>
+                    <div class="card-footer">
+                        <span class="price">₦1,800</span>
+                        <a href="https://wa.me/2348130453945?text=Hello%20Pedro%20Crunches,%20I%20want%20to%20order%20the%20Spicy%20Unripe%20Plantain%20Chips!" target="_blank" class="btn-order">
+                            <i class="fa-brands fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Pedro <span>Crunches</span></div>
+        <p>Call Us: 08130453945 | Location: Delivery Available Nationwide</p>
+        <p>&copy; 2026 Pedro Crunches. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
